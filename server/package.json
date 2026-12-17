@@ -1,0 +1,12 @@
+{
+  "name": "light-wars-ar-server",
+  "version": "3.5.0",
+  "description": "Real-time WebSocket multiplayer, Nearby Squad UDP discovery, and global leaderboard server for Light Wars AR",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

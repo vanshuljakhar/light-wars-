@@ -1,0 +1,324 @@
+:root {
+  --lw-navy-deep: #101E36;
+  --lw-navy: #182C4B;
+  --lw-navy-mid: #1E3557;
+  --lw-card: #213A5E;
+  --lw-card-border: rgba(148, 179, 219, 0.22);
+  --lw-blue: #2563EB;
+  --lw-blue-bright: #3B82F6;
+  --lw-blue-glow: rgba(37, 99, 235, 0.55);
+  --lw-cyan: #22D3EE;
+  --lw-gold: #FACC15;
+  --lw-orange: #F97316;
+  --lw-purple: #A855F7;
+  --lw-red: #EF4444;
+  --lw-green: #22C55E;
+  --lw-text: #F8FAFC;
+  --lw-muted: #94A3B8;
+  --font-display: 'Impact', 'Arial Narrow', 'Roboto Condensed', 'DIN Condensed', system-ui, sans-serif;
+  --font-ui: 'Roboto', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--lw-text);
+  font-family: var(--font-ui);
+  touch-action: none;
+}
+
+.lw-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at 50% 35%, #203A63 0%, #162947 55%, #0F1D34 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lw-screen-transparent {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Chamfered tactical Light Wars AR card & button shapes */
+.lw-chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.lw-chamfer-sm {
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.lw-btn-primary {
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  color: #fff;
+  border: none;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1D4ED8, 0 8px 24px rgba(37, 99, 235, 0.35);
+  transition: transform 0.08s ease, filter 0.12s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lw-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1D4ED8;
+}
+
+.lw-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lw-btn-dark {
+  background: rgba(15, 29, 52, 0.78);
+  color: #E2E8F0;
+  border: 1px solid rgba(148, 179, 219, 0.28);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.lw-btn-dark:active {
+  transform: scale(0.97);
+  background: rgba(37, 99, 235, 0.35);
+}
+
+.lw-pill {
+  background: rgba(15, 29, 52, 0.78);
+  border: 1px solid rgba(148, 179, 219, 0.25);
+  border-radius: 6px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lw-lbucks-coin {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #60A5FA 0%, #2563EB 60%, #1D4ED8 100%);
+  border: 2px solid #93C5FD;
+  color: #fff;
+  font-weight: 900;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.65);
+}
+
+.lw-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Sunburst animation for Supply Drops */
+@keyframes lw-spin-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.lw-sunburst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180vmax;
+  height: 180vmax;
+  animation: lw-spin-slow 42s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes lw-pulse-glow {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes lw-hitmarker {
+  0% { transform: translate(-50%, -50%) scale(1.35); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0; }
+}
+
+.lw-hitmarker-anim {
+  animation: lw-hitmarker 0.22s ease-out forwards;
+}
+
+/* HUD Circular Controls matching Light Wars AR screenshots */
+.lw-hud-circle {
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(12, 22, 38, 0.34);
+  backdrop-filter: blur(2px);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  transition: transform 0.06s ease, background 0.1s ease, border-color 0.1s ease;
+}
+
+.lw-hud-circle:active,
+.lw-hud-circle.active {
+  transform: scale(0.93);
+  background: rgba(37, 99, 235, 0.52);
+  border-color: #60A5FA;
+}
+
+/* Scrollbars inside panels */
+.lw-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 179, 219, 0.35) transparent;
+}
+.lw-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.lw-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 179, 219, 0.35);
+  border-radius: 4px;
+}
+
+/* Grayscale filter for elimination Tag Card */
+.lw-desaturated {
+  filter: grayscale(1) contrast(1.12);
+}
+
+/* Toggle Switch matching ARMORY RULES toggle in squad-room.webp */
+.lw-toggle {
+  width: 46px;
+  height: 24px;
+  border-radius: 4px;
+  background: rgba(148, 179, 219, 0.25);
+  border: 1px solid rgba(148, 179, 219, 0.35);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.lw-toggle.on {
+  background: #2563EB;
+  border-color: #60A5FA;
+}
+.lw-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #E2E8F0;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+  transition: transform 0.15s ease;
+}
+.lw-toggle.on::after {
+  transform: translateX(20px);
+  background: #fff;
+}
+
+.lw-impact-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 49%, rgba(255,46,65,.52) 99%);
+  border: 3px solid rgba(255,80,72,.84);
+  animation: lw-impact 900ms ease-out forwards;
+}
+@keyframes lw-impact { from {opacity: 1} to {opacity: .16} }
+.lw-alert {
+  pointer-events: none;
+  position: absolute;
+  z-index: 12;
+  top: calc(50% - 72px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px;
+  color: white;
+  background: rgba(7,14,26,.88);
+  border-radius: 20px;
+  font: 700 11px/1.25 var(--font-ui);
+  letter-spacing: .06em;
+  white-space: nowrap;
+  border-bottom: 2px solid #ffcb68;
+}
+.lw-alert b { color: #ffcb68; }
+.lw-alert-hit { border-color: #ff5e61; }
+.lw-alert-hit b { color: #ff8b86; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .lw-impact-rim { animation: none; opacity: .38; }
+}
+.lw-low-health {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse, transparent 46%, rgba(114,0,13,.69) 100%);
+}
+.lw-damage-number, .lw-ammo-warning {
+  position: absolute;
+  color: white;
+  text-shadow: 0 1px 3px #000, 0 0 5px #000;
+  white-space: nowrap;
+}
+.lw-damage-number { left: calc(50% + 23px); bottom: 76%; font: 900 19px var(--font-ui); }
+.lw-ammo-warning {
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 900 10px var(--font-ui);
+  letter-spacing: .1em;
+  color: #ffcf72;
+}
+
+.lw-play { display: grid; gap: 10px; align-content: center; }
+.lw-play > button { min-height: clamp(40px, 14vh, 68px); font-size: 16px; letter-spacing: .095em; }
+.lw-play small { color: #bbd0ed; font-size: 12px; line-height: 1.3; text-align: center; }
+.lw-play small[role=alert] { color: #ffb4a8; }
+.lw-modes { display: flex; border-radius: 9px; padding: 4px; background: #071728aa; }
+.lw-modes button { flex: 1; padding: 10px 0; border: 0; font: 800 11px var(--font-ui); color: #afc6e2;
+  background: transparent; border-radius: 6px; cursor: pointer; }
+.lw-modes button[aria-pressed=true] { background: #254e78; color: #a5f3fc; }
+.lw-join { text-align: center; width: min(80vw, 340px); color: #d1e6ff; }
+.lw-join h1 { font-size: 26px; letter-spacing: .11em; color: white; }
+.lw-join input { padding: 9px 0 9px .5em; text-align: center; color: white;
+  border: 2px solid #5dbdff; border-radius: 10px; font: 800 36px monospace;
+  letter-spacing: .5em; background: #0b1a31; width: 100%; user-select: text; -webkit-user-select: text; }

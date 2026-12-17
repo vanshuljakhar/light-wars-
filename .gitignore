@@ -1,0 +1,34 @@
+# Private signing material and local configuration
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+*.pfx
+*.pk8
+.env
+.env.*
+.npmrc
+local.properties
+*.properties.local
+secrets/
+credentials*.json
+# Dependencies, local tools and game records
+node_modules/
+android/android.jar
+server/data/
+*.log
+*.pid
+.cache/
+__pycache__/
+.DS_Store
+# Keep only the two published builds shipped with Pulse 3.5.0
+*.apk
+*.idsig
+/build/*
+!/build/LightWarsAR-unsigned.apk
+!/build/LW-Preview-3.5.0.apk
+# Obsolete handover notes are superseded by the root documentation
+/app/README.md
+/android/README.md
+/server/README.md
